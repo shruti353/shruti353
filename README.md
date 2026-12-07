@@ -4,7 +4,7 @@
 
 AI/ML Engineer · Healthcare AI · Bengaluru, India
 
-<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=18&duration=3200&pause=900&color=8B5CF6&vCenter=true&width=560&height=32&lines=Clinical+LLM+assistants+for+telemedicine;Indic+speech+recognition+(Hindi%2C+Marathi%2C+English);LangGraph+agents+with+human+approval;Hybrid+RAG%3A+BM25+%2B+vector+retrieval" alt="Typing intro" />
+<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=18&duration=3200&pause=900&color=8B5CF6&vCenter=true&width=560&height=32&lines=Production+ECG+inference+on+AWS;RAG+clinical+decision+support%2C+100%25+local;Human-in-the-loop+agentic+AI+with+LangGraph;Multimodal+chest+X-ray+%2B+report+models" alt="Typing intro" />
 
 <img src="https://komarev.com/ghpvc/?username=shruti353&style=flat-square&color=1a1a1a&label=profile+views" alt="Profile views" />
 
@@ -12,40 +12,55 @@ AI/ML Engineer · Healthcare AI · Bengaluru, India
 
 #### About
 
-I build AI that has to work in the real world. At **Neurosynaptic** I work on a multilingual clinical assistant that turns doctor–patient consultations in **Hindi, Marathi and English** into structured, EHR-ready notes using speech-to-text and LLMs, for a telemedicine platform.
+AI/ML engineer at **Neurosynaptic** building healthcare AI that runs in real hospitals. I own models end to end: from model selection and training to inference services, async pipelines, CI/CD and cloud deployment on AWS. M.Sc. in Data Science from Alliance University.
 
 ---
 
-#### What I work on
+#### Experience
 
-- **Healthcare AI** - clinical LLM assistants, Indic speech recognition (IndicConformer, IndicWav2Vec, IndicWhisper), multimodal chest X-ray + report models
-- **Agents** - LangGraph agents with human approval, deterministic tools and real execution
-- **RAG** - hybrid BM25 + vector retrieval, grounded generation, code-aware retrieval
-- **MLOps** - experiment tracking, model registry, Docker deployments and monitoring
+**AI/ML Engineer · Neurosynaptic Communications** · Jul 2026 – Present
+
+Designed and deployed a production ECG inference platform used in a hospital.
+
+- **Inference service** - FastAPI + PyTorch microservice serving a ResNet1D multilabel ECG model, isolated via pure-function design
+- **Scalability** - Gunicorn multi-process workers for CPU-bound inference (~3–4 s/request); each worker loads the model once at startup
+- **Async pipeline** - Redis Streams job queue, PostgreSQL state and S3 clinical PDFs; HMAC-SHA256 signed webhooks with exponential backoff and a reaper worker for fault recovery
+- **Cloud** - multi-stage Docker builds on AWS EC2 Spot + ALB + ASG with health checks, auto-recovery and IAM role-based ECR access (zero hardcoded credentials)
+- **CI/CD** - GitHub Actions pipeline for Docker build, ECR push and EC2 deploy on every staging merge
+- **Ownership** - Git branching (issue → feat → dev → staging) and a monorepo with CODEOWNERS isolation
+
+**AI Engineer Intern · Neurosynaptic Communications** · Apr 2026 – Jul 2026
+
+- **AI Nurse Assistant** - RAG clinical decision-support assistant indexing 10,000+ consultations (19 fields, incl. 6 vitals) as 768-dim embeddings in Qdrant
+- **Clinical workflow** - 2-stage FastAPI flow: Qwen3-14B asks 3–6 follow-up questions, then returns a 6-field JSON assessment from the top-5 cases above a 0.70 similarity threshold
+- **Privacy & safety** - runs 100% locally (Ollama + Qdrant), LOW-confidence referral fallback, JSON-schema validation, Docker and 15 pytest tests
+
+**AI Research Intern · CoE in Computer Vision, Alliance University** · Feb 2026 – Apr 2026
+
+- **Multimodal learning** - fused chest X-rays and radiology reports for 14 thoracic disease categories on ~20K MIMIC-CXR-JPG images
+- **Benchmarking** - DenseNet-121, ResNet-50, BioClinicalBERT and LSTM across 12 fusion configurations; best model reached **0.997 test AUC** and **0.964 F1** (paper under review)
 
 ---
 
 #### Now
 
 - Open to **AI/ML and LLM engineering roles** (Bengaluru or remote)
-- Building [FlowPilot AI](https://github.com/shruti353/flowpilot-ai) - voice + text agent that turns requests into human-approved workflows
-- Exploring structural code understanding with [Codebase Agent](https://github.com/shruti353/codebase-agent)
+- Building [FlowPilot AI](https://github.com/shruti353/flowpilot-ai) - human-in-the-loop agentic workflow automation
 
 #### Stack
 
-<img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,sklearn,fastapi,docker,postgres,react,git,linux&theme=dark&perline=10" alt="Stack icons" />
+<img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,sklearn,fastapi,docker,aws,gcp,postgres,redis,githubactions,git&theme=dark&perline=12" alt="Stack icons" />
 
-`Python` `PyTorch` `TensorFlow` `LangGraph` `LangChain` `Hugging Face` `FastAPI` `Docker` `Qdrant` `FAISS` `MLflow` `PostgreSQL` `Ollama` `n8n` `React`
+`Python` `PyTorch` `TensorFlow` `scikit-learn` `LangGraph` `LangChain` `MCP` `Hugging Face` `Ollama` `Qdrant` `FAISS` `FastAPI` `Gunicorn` `Redis Streams` `PostgreSQL` `Docker` `GitHub Actions` `MLflow` `n8n` `AWS (EC2, ECR, S3, ALB, ASG, IAM)` `GCP`
 
 #### Selected Work
 
-| Project | What it does | Stack |
+| Project | What it is | Stack |
 |---|---|---|
-| [FlowPilot AI](https://github.com/shruti353/flowpilot-ai) | Plain-English requests → validated multi-step plans → human approval → safe execution via n8n. ~270 tests | LangGraph, FastAPI, Ollama, n8n, React |
-| [Codebase Agent](https://github.com/shruti353/codebase-agent) | Answers multi-hop questions about Python repos using an AST call graph + semantic search | LangGraph, Qdrant, SQLite, FastAPI |
-| [RAG Medical Document Assistant](https://github.com/shruti353/RAG-Based-Medical-Document-Assistant) | Query medical PDFs, MRI reports and clinical notes with grounded answers | sentence-transformers, FAISS, LLM |
-| [KittyKare – Cat Emotion Recognition](https://github.com/shruti353/AI-Based-Cat-Emotion-Recognition-System-Using-Facial-and-Vocal-Analysis) | Multimodal (image + audio) emotion detection with a full-stack app | PyTorch, TensorFlow, FastAPI, React |
-| [MLflow Complete Guide](https://github.com/shruti353/MLFlow-Complete-Guide) | Experiment tracking, model registry and alias-based deployment end to end | MLflow, scikit-learn |
+| [FlowPilot AI](https://github.com/shruti353/flowpilot-ai) | Human-in-the-loop agent: natural-language requests → validated multi-action plans → approval → execution, with retry, partial-failure recovery and duplicate-send protection. 288 passing tests | LangGraph, FastAPI, React, Ollama, n8n, Docker |
+| ECG Inference Platform *(work, private)* | Production ResNet1D ECG inference with async Redis Streams pipeline on AWS | PyTorch, FastAPI, Gunicorn, Redis, PostgreSQL, AWS |
+| AI Nurse Assistant *(work, private)* | Local RAG clinical decision support over 10,000+ consultations | Qdrant, Ollama, Qwen3-14B, FastAPI |
+| Multimodal Chest X-ray Classification *(research)* | X-ray + radiology report fusion, 0.997 AUC across 14 disease categories | PyTorch, DenseNet, BioClinicalBERT |
 
 → [View all repositories](https://github.com/shruti353?tab=repositories)
 
