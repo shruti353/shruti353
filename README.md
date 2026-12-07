@@ -1,7 +1,5 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:8b5cf6&section=header&height=140&animation=fadeIn" width="100%" alt="" />
 
-<img src="photo.jpg" width="130" alt="Shruti Thakkar" />
-
 # Shruti Thakkar
 
 AI/ML Engineer · Healthcare AI · Bengaluru, India
